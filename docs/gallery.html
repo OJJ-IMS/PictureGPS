@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Evidence — Gallery (Preview)</title>
+<link rel="stylesheet" href="assets/photo_evidence.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body class="pe-page pe-page--gallery">
+
+<div class="pe-banner"><a href="index.html">&larr; Back to preview index</a> · Static visual preview only.</div>
+
+<header class="pe-header">
+    <h1>Photo Evidence</h1>
+    <nav class="pe-subnav">
+        <a class="pe-tab" href="upload.html">Capture</a>
+        <a class="pe-tab pe-tab--active" href="gallery.html">Gallery</a>
+        <a class="pe-tab" href="map.html">Map</a>
+    </nav>
+</header>
+
+<main class="pe-main">
+
+    <form class="pe-filter-bar" id="pe-filters" autocomplete="off" onsubmit="event.preventDefault();">
+        <label class="pe-field">
+            <span class="pe-label">Project</span>
+            <select id="pe-filter-project">
+                <option value="42" selected>Riverside Tower — Phase 2</option>
+            </select>
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">Folder</span>
+            <select id="pe-filter-folder">
+                <option value="">All folders</option>
+                <option value="1">North Elevation</option>
+                <option value="2">Phase 1 — Foundations</option>
+                <option value="3">Mechanical Plant Room</option>
+            </select>
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">Operative</span>
+            <select id="pe-filter-user">
+                <option value="">All operatives</option>
+                <option value="11">Sam Carter</option>
+                <option value="12">Priya Kapoor</option>
+                <option value="13">Joe Bloggs</option>
+            </select>
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">From</span>
+            <input type="date" id="pe-filter-from">
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">To</span>
+            <input type="date" id="pe-filter-to">
+        </label>
+        <button type="button" class="pe-btn pe-btn--secondary" id="pe-apply-filters">Apply</button>
+
+        <div class="pe-toolbar-actions">
+            <a class="pe-btn pe-btn--ghost" id="pe-export-pdf" href="#">Generate PDF</a>
+            <button type="button" class="pe-btn pe-btn--ghost" id="pe-share-link">Share link…</button>
+        </div>
+    </form>
+
+    <div class="pe-project-meta">
+        <strong>Riverside Tower — Phase 2</strong>
+        <span class="pe-muted">Ref: RT-P2-2026</span>
+    </div>
+
+    <div class="pe-gallery-grid" id="pe-gallery-grid"></div>
+
+    <div class="pe-lightbox" id="pe-lightbox" aria-hidden="true">
+        <div class="pe-lightbox__inner">
+            <button type="button" class="pe-lightbox__close" id="pe-lightbox-close" aria-label="Close">&times;</button>
+            <img class="pe-lightbox__img" id="pe-lightbox-img" alt="">
+            <div class="pe-lightbox__meta" id="pe-lightbox-meta"></div>
+        </div>
+    </div>
+
+    <div class="pe-modal" id="pe-share-modal" aria-hidden="true">
+        <div class="pe-modal__inner">
+            <h2>Share read-only link</h2>
+            <p>Generate a link valid for 7 days that gives anyone with the link
+               read-only access to this folder's gallery and map.</p>
+            <label class="pe-field">
+                <span class="pe-label">Folder to share</span>
+                <select id="pe-share-folder">
+                    <option value="1">North Elevation</option>
+                    <option value="2">Phase 1 — Foundations</option>
+                    <option value="3">Mechanical Plant Room</option>
+                </select>
+            </label>
+            <button type="button" class="pe-btn pe-btn--primary" id="pe-share-create">Generate link</button>
+            <div class="pe-share-result" id="pe-share-result"></div>
+            <button type="button" class="pe-btn pe-btn--ghost" id="pe-share-close">Close</button>
+        </div>
+    </div>
+
+</main>
+
+<script src="assets/mock-data.js"></script>
+<script src="assets/preview.js"></script>
+</body>
+</html>

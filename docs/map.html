@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Evidence — Map (Preview)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/photo_evidence.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body class="pe-page pe-page--map">
+
+<div class="pe-banner"><a href="index.html">&larr; Back to preview index</a> · Static visual preview only.</div>
+
+<header class="pe-header">
+    <h1>Photo Evidence</h1>
+    <nav class="pe-subnav">
+        <a class="pe-tab" href="upload.html">Capture</a>
+        <a class="pe-tab" href="gallery.html">Gallery</a>
+        <a class="pe-tab pe-tab--active" href="map.html">Map</a>
+    </nav>
+</header>
+
+<main class="pe-main pe-main--map">
+
+    <form class="pe-filter-bar pe-filter-bar--map" id="pe-filters" autocomplete="off" onsubmit="event.preventDefault();">
+        <label class="pe-field">
+            <span class="pe-label">Project</span>
+            <select id="pe-filter-project">
+                <option value="42" selected>Riverside Tower — Phase 2</option>
+            </select>
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">Folder</span>
+            <select id="pe-filter-folder">
+                <option value="">All folders</option>
+                <option value="1">North Elevation</option>
+                <option value="2">Phase 1 — Foundations</option>
+                <option value="3">Mechanical Plant Room</option>
+            </select>
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">From</span>
+            <input type="date" id="pe-filter-from">
+        </label>
+        <label class="pe-field">
+            <span class="pe-label">To</span>
+            <input type="date" id="pe-filter-to">
+        </label>
+        <button type="button" class="pe-btn pe-btn--secondary" id="pe-apply-filters">Apply</button>
+    </form>
+
+    <div id="pe-map" class="pe-map"></div>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/preview.js"></script>
+</body>
+</html>

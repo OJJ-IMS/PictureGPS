@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shared Photo Evidence (Preview)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/photo_evidence.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body class="pe-page pe-page--share">
+
+<div class="pe-banner"><a href="index.html">&larr; Back to preview index</a> · Static visual preview only.</div>
+
+<header class="pe-header pe-header--share">
+    <h1>Photo Evidence (read-only)</h1>
+    <p class="pe-share-meta">
+        <strong>Riverside Tower — Phase 2</strong> — Ref RT-P2-2026 — Folder: North Elevation
+        <span class="pe-muted">(link expires 2026-05-13 14:30)</span>
+    </p>
+    <nav class="pe-subnav">
+        <button type="button" class="pe-tab pe-tab--active" data-share-view="gallery">Gallery</button>
+        <button type="button" class="pe-tab" data-share-view="map">Map</button>
+    </nav>
+</header>
+
+<main class="pe-main">
+
+    <section id="pe-share-gallery-section">
+        <div class="pe-gallery-grid" id="pe-gallery-grid"></div>
+    </section>
+
+    <section id="pe-share-map-section" hidden>
+        <div id="pe-map" class="pe-map"></div>
+    </section>
+
+    <div class="pe-lightbox" id="pe-lightbox" aria-hidden="true">
+        <div class="pe-lightbox__inner">
+            <button type="button" class="pe-lightbox__close" id="pe-lightbox-close" aria-label="Close">&times;</button>
+            <img class="pe-lightbox__img" id="pe-lightbox-img" alt="">
+            <div class="pe-lightbox__meta" id="pe-lightbox-meta"></div>
+        </div>
+    </div>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/preview.js"></script>
+</body>
+</html>

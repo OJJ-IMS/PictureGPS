@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Evidence — Capture (Preview)</title>
+<link rel="stylesheet" href="assets/photo_evidence.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body class="pe-page pe-page--upload">
+
+<div class="pe-banner"><a href="index.html">&larr; Back to preview index</a> · Static visual preview only.</div>
+
+<header class="pe-header">
+    <h1>Photo Evidence</h1>
+    <nav class="pe-subnav">
+        <a class="pe-tab pe-tab--active" href="upload.html">Capture</a>
+        <a class="pe-tab" href="gallery.html">Gallery</a>
+        <a class="pe-tab" href="map.html">Map</a>
+    </nav>
+</header>
+
+<main class="pe-main">
+
+    <form id="pe-upload-form" class="pe-form">
+
+        <label class="pe-field">
+            <span class="pe-label">Project</span>
+            <select name="project_id" id="pe-project">
+                <option value="42" selected>Riverside Tower — Phase 2 (RT-P2-2026)</option>
+                <option value="43">Hillside Depot Refurb (HD-R-2026)</option>
+                <option value="44">Northgate Bridge Inspection (NB-I-2026)</option>
+            </select>
+        </label>
+
+        <label class="pe-field">
+            <span class="pe-label">Sub-folder</span>
+            <select name="folder_id" id="pe-folder">
+                <option value="">— Select folder —</option>
+                <option value="1" selected>North Elevation</option>
+                <option value="2">Phase 1 — Foundations</option>
+                <option value="3">Mechanical Plant Room</option>
+                <option value="__new__">+ Create new folder…</option>
+            </select>
+        </label>
+
+        <div id="pe-new-folder-row" class="pe-field pe-field--hidden">
+            <span class="pe-label">New folder name</span>
+            <div class="pe-inline">
+                <input type="text" id="pe-new-folder-label" placeholder="e.g. Phase 1" maxlength="255">
+                <button type="button" id="pe-create-folder" class="pe-btn pe-btn--secondary">Create</button>
+            </div>
+        </div>
+
+        <label class="pe-field pe-field--capture">
+            <span class="pe-label">Take photo (live camera)</span>
+            <input type="file" id="pe-camera-input" accept="image/*" capture="environment">
+            <span class="pe-hint">Uses your device camera. GPS coordinates are recorded automatically.</span>
+        </label>
+
+        <label class="pe-field pe-field--gallery">
+            <span class="pe-label">Or upload existing photo</span>
+            <input type="file" id="pe-gallery-input" accept="image/*">
+            <span class="pe-hint pe-hint--warn">Photos uploaded from your gallery will be flagged <strong>Unverified</strong>.</span>
+        </label>
+
+        <label class="pe-field">
+            <span class="pe-label">Notes</span>
+            <textarea id="pe-notes" rows="4" placeholder="Optional notes about this photo"></textarea>
+        </label>
+
+        <div class="pe-field pe-gps-status">
+            <span class="pe-label">GPS</span>
+            <span class="pe-gps-readout" id="pe-gps-readout">Locating…</span>
+        </div>
+
+        <input type="hidden" id="pe-is-verified" value="1">
+
+        <button type="submit" class="pe-btn pe-btn--primary" id="pe-submit">Upload</button>
+
+        <div id="pe-feedback" class="pe-feedback" role="status" aria-live="polite"></div>
+
+    </form>
+
+</main>
+
+<script src="assets/mock-data.js"></script>
+<script src="assets/preview.js"></script>
+</body>
+</html>

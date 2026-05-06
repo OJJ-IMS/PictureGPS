@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo Evidence — Preview</title>
+<link rel="stylesheet" href="assets/photo_evidence.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body class="pe-page pe-page--landing">
+
+<div class="pe-banner">
+    Static visual preview only. PHP, GPS, watermarking, DB and PDF features are <strong>not live</strong> here — see <a href="https://github.com/ojj-ims/picturegps/tree/claude/photo-evidence-module-QHD66/modules/photo_evidence">module source</a>.
+</div>
+
+<header class="pe-header">
+    <h1>Photo Evidence — IMS Module Preview</h1>
+    <p class="pe-share-meta">Mobile-first PHP module: GPS-watermarked photo capture, gallery, map, PDF export, and time-limited share links.</p>
+</header>
+
+<main class="pe-landing">
+
+    <h2>Screens</h2>
+    <p>Open each on a phone or with the browser DevTools in mobile emulation mode for the intended layout.</p>
+
+    <div class="pe-cards">
+        <a class="pe-card" href="upload.html">
+            <p class="pe-card__title">1. Capture &amp; Upload</p>
+            <p class="pe-card__desc">Camera input with live GPS readout and gallery-upload alternative (flagged Unverified).</p>
+        </a>
+        <a class="pe-card" href="gallery.html">
+            <p class="pe-card__title">2. Gallery</p>
+            <p class="pe-card__desc">Grid with filters (folder, operative, date), watermarked thumbs, lightbox, share link, PDF export button.</p>
+        </a>
+        <a class="pe-card" href="map.html">
+            <p class="pe-card__title">3. Map</p>
+            <p class="pe-card__desc">Leaflet map of all photos for the project, marker popups with thumbnail and notes.</p>
+        </a>
+        <a class="pe-card" href="share.html">
+            <p class="pe-card__title">4. Public share view</p>
+            <p class="pe-card__desc">Read-only gallery + map served from a token URL — no IMS login required.</p>
+        </a>
+    </div>
+
+    <h2>What this preview fakes</h2>
+    <p>
+        Sample photos are pulled from <code>picsum.photos</code> with deterministic seeds. Watermarks
+        are simulated via a CSS overlay (in production they're burned into the JPEG by PHP GD).
+        GPS coordinates and timestamps are static. Filter controls work client-side against the mock dataset.
+    </p>
+
+    <h2>What's real in the module</h2>
+    <p>
+        Everything in <code>/modules/photo_evidence/</code> is production-ready PHP — GD watermarking,
+        PDO with prepared statements, CSRF tokens, EXIF fallback for unverified uploads, FPDF report,
+        token-gated share endpoint, and Leaflet for maps.
+    </p>
+
+</main>
+
+</body>
+</html>

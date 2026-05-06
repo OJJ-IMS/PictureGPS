@@ -1,0 +1,101 @@
+/* =====================================================================
+ * Photo Evidence Module — Preview-only styles
+ * Adds a landing page hero + a faux watermark overlay so the static
+ * thumbnails (from picsum.photos) look like they were burned by GD.
+ * ===================================================================== */
+
+.pe-landing {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+.pe-landing h2 {
+    font-size: 20px;
+    margin: 24px 0 6px;
+}
+.pe-landing p { color: #4b5563; line-height: 1.5; margin: 0 0 18px; font-size: 14px; }
+
+.pe-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+@media (min-width: 600px) { .pe-cards { grid-template-columns: 1fr 1fr; } }
+
+.pe-card {
+    display: block;
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+}
+.pe-card:hover { border-color: #2563eb; }
+.pe-card__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2933;
+    margin: 0 0 4px;
+}
+.pe-card__desc {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.pe-banner {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #fde68a;
+}
+
+/* Faux watermark overlay on tile thumbs (replaces GD-burned text in
+ * the static mockup). Positioned over the bottom-left of the image. */
+.pe-tile { position: relative; }
+.pe-tile__wm {
+    position: absolute;
+    left: 0;
+    bottom: 32%; /* sit on the image, above the body block */
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 9px;
+    line-height: 1.25;
+    padding: 4px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    pointer-events: none;
+    max-width: 90%;
+    white-space: pre;
+}
+.pe-tile__thumbwrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+}
+.pe-tile__thumbwrap .pe-tile__wm {
+    bottom: 4px;
+}
+
+.pe-lightbox__img-wrap {
+    position: relative;
+    display: inline-block;
+}
+.pe-lightbox__wm {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.35;
+    border-bottom-left-radius: 6px;
+    white-space: pre;
+}
